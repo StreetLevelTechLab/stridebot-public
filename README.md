@@ -2,7 +2,7 @@
 
 **StrideBot** is an AI financial intelligence bot for Telegram. Ask a market question in plain English or send a simple command and get live crypto, forex and stock prices, AI analysis, news, whale flows, congressional trades and prediction-market odds — without installing an app or creating an account.
 
-[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot-production.onrender.com/) · [Updates channel](https://t.me/StreetLevelTech)
+[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot.StreetLevelTechLab.com/) · [Updates channel](https://t.me/StreetLevelTech)
 
 ![StrideBot — AI financial intelligence inside Telegram](assets/og.png)
 
@@ -103,18 +103,18 @@ Prefer a visual view? Open the **Mini App** from `/start` or `/help` for live ma
 
 Each command has its own page with a real example and what it returns:
 
-- [Live crypto price](https://stridebot-production.onrender.com/commands/price)
-- [Top 10 cryptocurrencies](https://stridebot-production.onrender.com/commands/top10)
-- [Market update](https://stridebot-production.onrender.com/commands/marketupdate)
-- [Stock quote](https://stridebot-production.onrender.com/commands/stockprice)
-- [Forex rates](https://stridebot-production.onrender.com/commands/forex)
-- [AI coin analysis](https://stridebot-production.onrender.com/commands/analyze)
-- [Market regime](https://stridebot-production.onrender.com/commands/regime)
-- [Whale activity](https://stridebot-production.onrender.com/commands/whale)
-- [Congressional trades](https://stridebot-production.onrender.com/commands/congress)
-- [Prediction markets](https://stridebot-production.onrender.com/commands/polymarket)
-- [Price alerts](https://stridebot-production.onrender.com/commands/alert)
-- [Watchlist](https://stridebot-production.onrender.com/commands/watch)
+- [Live crypto price](https://stridebot.StreetLevelTechLab.com/commands/price)
+- [Top 10 cryptocurrencies](https://stridebot.StreetLevelTechLab.com/commands/top10)
+- [Market update](https://stridebot.StreetLevelTechLab.com/commands/marketupdate)
+- [Stock quote](https://stridebot.StreetLevelTechLab.com/commands/stockprice)
+- [Forex rates](https://stridebot.StreetLevelTechLab.com/commands/forex)
+- [AI coin analysis](https://stridebot.StreetLevelTechLab.com/commands/analyze)
+- [Market regime](https://stridebot.StreetLevelTechLab.com/commands/regime)
+- [Whale activity](https://stridebot.StreetLevelTechLab.com/commands/whale)
+- [Congressional trades](https://stridebot.StreetLevelTechLab.com/commands/congress)
+- [Prediction markets](https://stridebot.StreetLevelTechLab.com/commands/polymarket)
+- [Price alerts](https://stridebot.StreetLevelTechLab.com/commands/alert)
+- [Watchlist](https://stridebot.StreetLevelTechLab.com/commands/watch)
 
 ---
 
@@ -122,10 +122,10 @@ Each command has its own page with a real example and what it returns:
 
 Longer reads for the questions a command cannot answer:
 
-- [How to track crypto whale activity](https://stridebot-production.onrender.com/guides/crypto-whale-tracking) — what a whale transfer is and how to read one without overreacting.
-- [How to set crypto price alerts on Telegram](https://stridebot-production.onrender.com/guides/crypto-price-alerts-telegram) — absolute and percentage alerts, and how to manage them.
-- [How to track congressional stock trades](https://stridebot-production.onrender.com/guides/congressional-stock-trades) — disclosures, tickers and the delay that matters.
-- [What AI crypto analysis can and cannot tell you](https://stridebot-production.onrender.com/guides/ai-crypto-analysis) — what `/analyze` does and the questions it will not answer.
+- [How to track crypto whale activity](https://stridebot.StreetLevelTechLab.com/guides/crypto-whale-tracking) — what a whale transfer is and how to read one without overreacting.
+- [How to set crypto price alerts on Telegram](https://stridebot.StreetLevelTechLab.com/guides/crypto-price-alerts-telegram) — absolute and percentage alerts, and how to manage them.
+- [How to track congressional stock trades](https://stridebot.StreetLevelTechLab.com/guides/congressional-stock-trades) — disclosures, tickers and the delay that matters.
+- [What AI crypto analysis can and cannot tell you](https://stridebot.StreetLevelTechLab.com/guides/ai-crypto-analysis) — what `/analyze` does and the questions it will not answer.
 
 ---
 
@@ -186,7 +186,7 @@ StrideBot provides market data and analysis, not financial advice. Markets carry
 - **Open the bot:** [@AskStrideBot](https://t.me/AskStrideBot)
 - **Updates:** [StreetLevelTech channel](https://t.me/StreetLevelTech)
 - **Support:** [@Chapo_Ray](https://t.me/Chapo_Ray)
-- **Website:** [stridebot-production.onrender.com](https://stridebot-production.onrender.com/)
+- **Website:** [stridebot.StreetLevelTechLab.com](https://stridebot.StreetLevelTechLab.com/)
 
 ---
 
