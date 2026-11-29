@@ -2,7 +2,7 @@
 
 **StrideBot** is an AI financial intelligence bot for Telegram. Ask a market question in plain English or send a simple command and get live crypto, forex and stock prices, AI analysis, news, whale flows, congressional trades and prediction-market odds — without installing an app or creating an account.
 
-[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot.StreetLevelTechLab.com/) · [Updates channel](https://t.me/StreetLevelTech)
+[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot.StreetLevelTechLab.com/) · [Updates channel](https://t.me/s/StreetLevelTech)
 
 ![StrideBot — AI financial intelligence inside Telegram](assets/og.png)
 
@@ -184,7 +184,7 @@ StrideBot provides market data and analysis, not financial advice. Markets carry
 ## Support
 
 - **Open the bot:** [@AskStrideBot](https://t.me/AskStrideBot)
-- **Updates:** [StreetLevelTech channel](https://t.me/StreetLevelTech)
+- **Updates:** [StreetLevelTech channel](https://t.me/s/StreetLevelTech)
 - **Support:** [@Chapo_Ray](https://t.me/Chapo_Ray)
 - **Website:** [stridebot.StreetLevelTechLab.com](https://stridebot.StreetLevelTechLab.com/)
 
