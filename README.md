@@ -1,8 +1,8 @@
 # StrideBot — AI Crypto, Forex & Stock Intelligence Bot for Telegram
 
-**StrideBot** is an AI financial intelligence bot for Telegram. Ask a market question in plain English or send a simple command and get live crypto, forex and stock prices, AI analysis, news, whale flows, congressional trades and prediction-market odds — without installing an app or creating an account.
+**StrideBot** is an AI financial intelligence bot for Telegram. Ask a market question in plain English or send a simple command and get live crypto, forex and stock prices, AI analysis, news, whale flows, congressional trades and prediction-market odds, movers and watches — without installing an app or creating an account.
 
-[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot.StreetLevelTechLab.com/) · [Updates channel](https://t.me/s/StreetLevelTech)
+[**Open StrideBot on Telegram**](https://t.me/AskStrideBot) · [Website](https://stridebot.streetleveltechlab.com/) · [StreetLevelTechLab](https://streetleveltechlab.com/) · [Updates channel](https://t.me/s/StreetLevelTech)
 
 ![StrideBot — AI financial intelligence inside Telegram](assets/og.png)
 
@@ -18,7 +18,7 @@ StrideBot covers crypto, forex, stocks, macro and prediction markets in one chat
 - **Market overview** — top movers, a full market update, and the current market regime (risk-on / risk-off).
 - **News that matters** — headlines, AI summaries, and topic monitors that only report worthwhile updates.
 - **Watchlists and price alerts** — track the assets you care about and get a message when a target is hit.
-- **Intelligence** — large whale transfers, congressional trades, prediction-market odds and crypto narrative sectors.
+- **Intelligence** — large whale transfers, congressional trades, prediction-market movers and watches, and the crypto sectors you choose as research focus.
 - **Portfolio tracking** — holdings, realised and unrealised P&L, and weekly reports on Premium.
 - **Your own setup** — timezone, daily briefs, memory controls and notification settings.
 
@@ -31,9 +31,9 @@ StrideBot covers crypto, forex, stocks, macro and prediction markets in one chat
 3. Try a command, or just ask a question:
 
    ```text
-   /price btc
-   /analyze eth
-   /stockprice aapl
+   /crypto btc
+   /crypto analyze eth
+   /stock aapl
    What's driving the market today?
    ```
 
@@ -49,22 +49,22 @@ Prefer a visual view? Open the **Mini App** from `/start` or `/help` for live ma
 
 | Command | What it does |
 |---|---|
-| `/price <coin>` | Live price of any cryptocurrency |
+| `/crypto <coin>` | Live price of any cryptocurrency (`/crypto analyze` for AI analysis) |
 | `/top10` | Top 10 cryptocurrencies by market cap |
 | `/marketupdate` | Full market overview with movers |
-| `/stockprice <ticker>` | Live stock quote |
-| `/forex` | Live forex rates |
+| `/stock <ticker>` | Live stock quote (`/stock analyze` for deeper AI analysis) |
+| `/forex` | Live forex rates (`/forex analyze` for outlook) |
 | `/rates` | NGN exchange rates |
 | `/regime` | Current market regime (risk-on / risk-off) |
-| `/polymarket` | Live prediction-market odds |
+| `/polymarket` | Biggest 24h movers; topic odds, rules, read-only scan and market watches |
 
 ### Analysis and news
 
 | Command | What it does |
 |---|---|
-| `/analyze <coin>` | AI analysis of a coin using live data |
-| `/forexanalysis <pair>` | Forex pair analysis and outlook, e.g. `/forexanalysis EURUSD` |
-| `/summary` | AI-curated news summary |
+| `/crypto analyze <coin>` | AI analysis of a coin using live data |
+| `/forex analyze` | Forex pair analysis and outlook |
+| `/news summary` | AI-curated news summary |
 | `/news` | Latest financial headlines |
 | `/track <topic>` | Monitor a topic and report what matters (`/track list`, `/track cancel <number>`) |
 | `/simulate <coin> <amount> <date>` | See what an investment would be worth today |
@@ -77,10 +77,10 @@ Prefer a visual view? Open the **Mini App** from `/start` or `/help` for live ma
 |---|---|
 | `/watch <coin>` | Add an asset to your watchlist (`/watch list`, `/watch remove <coin>`) |
 | `/alert btc above 100000` | Get notified when a price target is reached |
-| `/myalerts` | View your active alerts |
-| `/whale` | Large on-chain movements ($1M+) |
-| `/congress` | Congressional stock trades and crypto bills |
-| `/narratives` | Browse and follow crypto narrative sectors |
+| `/alert list` | View your active alerts |
+| `/intel whale` | Large on-chain movements ($1M+) |
+| `/intel congress` | Congressional stock trades and crypto bills |
+| `/narratives` | Browse crypto sectors and focus your research |
 
 ### Account and plans
 
@@ -103,18 +103,18 @@ Prefer a visual view? Open the **Mini App** from `/start` or `/help` for live ma
 
 Each command has its own page with a real example and what it returns:
 
-- [Live crypto price](https://stridebot.StreetLevelTechLab.com/commands/price)
-- [Top 10 cryptocurrencies](https://stridebot.StreetLevelTechLab.com/commands/top10)
-- [Market update](https://stridebot.StreetLevelTechLab.com/commands/marketupdate)
-- [Stock quote](https://stridebot.StreetLevelTechLab.com/commands/stockprice)
-- [Forex rates](https://stridebot.StreetLevelTechLab.com/commands/forex)
-- [AI coin analysis](https://stridebot.StreetLevelTechLab.com/commands/analyze)
-- [Market regime](https://stridebot.StreetLevelTechLab.com/commands/regime)
-- [Whale activity](https://stridebot.StreetLevelTechLab.com/commands/whale)
-- [Congressional trades](https://stridebot.StreetLevelTechLab.com/commands/congress)
-- [Prediction markets](https://stridebot.StreetLevelTechLab.com/commands/polymarket)
-- [Price alerts](https://stridebot.StreetLevelTechLab.com/commands/alert)
-- [Watchlist](https://stridebot.StreetLevelTechLab.com/commands/watch)
+- [Crypto prices and AI analysis](https://stridebot.streetleveltechlab.com/commands/crypto)
+- [Top 10 cryptocurrencies](https://stridebot.streetleveltechlab.com/commands/top10)
+- [Market update](https://stridebot.streetleveltechlab.com/commands/marketupdate)
+- [Stock prices and analysis](https://stridebot.streetleveltechlab.com/commands/stock)
+- [Forex rates](https://stridebot.streetleveltechlab.com/commands/forex)
+- [Market regime](https://stridebot.streetleveltechlab.com/commands/regime)
+- [Whale and congressional intelligence](https://stridebot.streetleveltechlab.com/commands/intel)
+- [Prediction markets](https://stridebot.streetleveltechlab.com/commands/polymarket)
+- [Price alerts](https://stridebot.streetleveltechlab.com/commands/alert)
+- [Watchlist](https://stridebot.streetleveltechlab.com/commands/watch)
+- [Research focus](https://stridebot.streetleveltechlab.com/commands/narratives)
+- [Topic monitors](https://stridebot.streetleveltechlab.com/commands/track)
 
 ---
 
@@ -122,16 +122,18 @@ Each command has its own page with a real example and what it returns:
 
 Longer reads for the questions a command cannot answer:
 
-- [How to track crypto whale activity](https://stridebot.StreetLevelTechLab.com/guides/crypto-whale-tracking) — what a whale transfer is and how to read one without overreacting.
-- [How to set crypto price alerts on Telegram](https://stridebot.StreetLevelTechLab.com/guides/crypto-price-alerts-telegram) — absolute and percentage alerts, and how to manage them.
-- [How to track congressional stock trades](https://stridebot.StreetLevelTechLab.com/guides/congressional-stock-trades) — disclosures, tickers and the delay that matters.
-- [What AI crypto analysis can and cannot tell you](https://stridebot.StreetLevelTechLab.com/guides/ai-crypto-analysis) — what `/analyze` does and the questions it will not answer.
+- [How to track crypto whale activity](https://stridebot.streetleveltechlab.com/guides/crypto-whale-tracking) — what a whale transfer is and how to read one without overreacting.
+- [How to set crypto price alerts on Telegram](https://stridebot.streetleveltechlab.com/guides/crypto-price-alerts-telegram) — absolute and percentage alerts, and how to manage them.
+- [How to track congressional stock trades](https://stridebot.streetleveltechlab.com/guides/congressional-stock-trades) — disclosures, tickers and the delay that matters.
+- [What AI crypto analysis can and cannot tell you](https://stridebot.streetleveltechlab.com/guides/ai-crypto-analysis) — what `/crypto analyze` does and the questions it will not answer.
+- [How to track Polymarket odds and movers](https://stridebot.streetleveltechlab.com/guides/polymarket-odds-telegram) — biggest 24h movers, resolution rules, a read-only scan and market watches.
+- [How to get AI stock analysis on Telegram](https://stridebot.streetleveltechlab.com/guides/ai-stock-analysis-telegram) — live quotes and analysis with clear limits and no advice.
 
 ---
 
 ## Free and Premium
 
-**Free** includes live prices, AI coin analysis, news, watchlists and alerts, whale and congressional intelligence, prediction markets, narratives, daily briefs and referrals.
+**Free** includes live prices, AI coin analysis, news, watchlists and alerts, whale and congressional intelligence, prediction markets with movers and watches, research focus sectors, daily briefs and referrals.
 
 **Premium** adds:
 
@@ -186,7 +188,8 @@ StrideBot provides market data and analysis, not financial advice. Markets carry
 - **Open the bot:** [@AskStrideBot](https://t.me/AskStrideBot)
 - **Updates:** [StreetLevelTech channel](https://t.me/s/StreetLevelTech)
 - **Support:** [@Chapo_Ray](https://t.me/Chapo_Ray)
-- **Website:** [stridebot.StreetLevelTechLab.com](https://stridebot.StreetLevelTechLab.com/)
+- **Website:** [stridebot.streetleveltechlab.com](https://stridebot.streetleveltechlab.com/)
+- **About us:** [StreetLevelTechLab](https://streetleveltechlab.com/)
 
 ---
 
