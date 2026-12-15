@@ -1,0 +1,17 @@
+diff --git a/node_modules/expo-modules-core/expo-module-gradle-plugin/build.gradle.kts b/node_modules/expo-modules-core/expo-module-gradle-plugin/build.gradle.kts
+--- a/node_modules/expo-modules-core/expo-module-gradle-plugin/build.gradle.kts
++++ b/node_modules/expo-modules-core/expo-module-gradle-plugin/build.gradle.kts
+@@ -82,3 +82,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}

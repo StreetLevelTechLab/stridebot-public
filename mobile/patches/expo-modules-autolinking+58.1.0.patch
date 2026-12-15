@@ -1,0 +1,66 @@
+diff --git a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-settings-plugin/build.gradle.kts b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-settings-plugin/build.gradle.kts
+--- a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-settings-plugin/build.gradle.kts
++++ b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-settings-plugin/build.gradle.kts
+@@ -29,6 +29,11 @@
+ 
+ tasks.withType<KotlinCompile> {
+   compilerOptions {
++    // Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin
++    // 2.4 stdlib whose metadata the template's Kotlin 2.2
++    // compiler rejects; settings-plugin sources are simple
++    // glue, safe to skip the metadata version check.
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
+     jvmTarget.set(JvmTarget.JVM_11)
+   }
+ }
+diff --git a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/build.gradle.kts b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/build.gradle.kts
+--- a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/build.gradle.kts
++++ b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/build.gradle.kts
+@@ -57,3 +57,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}
+diff --git a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin-shared/build.gradle.kts b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin-shared/build.gradle.kts
+--- a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin-shared/build.gradle.kts
++++ b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin-shared/build.gradle.kts
+@@ -40,3 +40,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}
+diff --git a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-max-sdk-override-plugin/build.gradle.kts b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-max-sdk-override-plugin/build.gradle.kts
+--- a/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-max-sdk-override-plugin/build.gradle.kts
++++ b/node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-max-sdk-override-plugin/build.gradle.kts
+@@ -42,3 +42,13 @@
+     }
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}

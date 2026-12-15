@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "534382928191",
+    "project_id": "stridebot-d8eda",
+    "storage_bucket": "stridebot-d8eda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:534382928191:android:ca3c3c6e86ce1e2f3db38a",
+        "android_client_info": {
+          "package_name": "com.stridebot.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNI7XfYGDv-1opos4ZizcP9C_iInBCHZM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

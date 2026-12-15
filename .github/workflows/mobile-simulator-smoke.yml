@@ -1,0 +1,137 @@
+name: Mobile simulator smoke
+
+# Launch-smoke the Expo app on a real iOS simulator (macOS runner)
+# and Android emulator (Ubuntu runner): prebuild native projects,
+# build, install, launch, and upload launch screenshots as
+# artifacts. Public-repo standard runners make this free.
+#
+# Scope: launch/render smoke only. The app's auth gate is the
+# expected first screen — chat flows sit behind sign-in and need
+# a test-account secret before they can be driven in CI.
+
+on:
+  pull_request:
+    paths:
+      - "mobile/**"
+      - "packages/**"
+      - ".github/workflows/mobile-simulator-smoke.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    name: iOS simulator launch smoke
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install JS dependencies (applies patch-package patches)
+        run: npm ci
+      - name: Generate iOS project
+        run: npx expo prebuild --platform ios --no-install
+      - name: Install CocoaPods
+        working-directory: mobile/ios
+        env:
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+        run: pod install
+      - name: Build Release simulator app
+        env:
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(xcodebuild -list -workspace "$WS" 2>/dev/null | awk '/Schemes:/{flag=1;next} flag && NF {print $1; exit}')
+          echo "workspace=$WS scheme=$SCHEME"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" \
+            -configuration Release -sdk iphonesimulator \
+            -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+      - name: Boot simulator, install, launch, screenshot
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin); print(next(x['udid'] for v in d['devices'].values() for x in v if x.get('name','').startswith('iPhone') and x.get('isAvailable')))")
+          echo "UDID=$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find ios/build -name "*.app" -maxdepth 6 | head -1)
+          echo "APP=$APP"
+          xcrun simctl install booted "$APP"
+          xcrun simctl launch booted com.stridebot.app || true
+          sleep 20
+          mkdir -p screenshots
+          xcrun simctl io booted screenshot screenshots/ios-launch.png || true
+          sleep 10
+          xcrun simctl io booted screenshot screenshots/ios-launch-2.png || true
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-launch-screenshots
+          path: mobile/screenshots/
+          if-no-files-found: warn
+
+  android-emulator:
+    name: Android emulator launch smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Install JS dependencies (applies patch-package patches)
+        working-directory: mobile
+        run: npm ci
+      - name: Generate Android project
+        working-directory: mobile
+        run: npx expo prebuild --platform android --no-install
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: ./gradlew :app:assembleDebug
+      - name: Start Metro (debug build loads JS from it)
+        working-directory: mobile
+        run: |
+          EXPO_NO_TELEMETRY=1 nohup npx expo start --port 8081 > metro.log 2>&1 &
+          sleep 5
+          curl -s -o /dev/null -w "metro http=%{http_code}\n" http://localhost:8081/ || true
+      - name: Boot emulator, install, launch, screenshot
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 6G
+          script: |
+            adb reverse tcp:8081 tcp:8081
+            adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n com.stridebot.app/.MainActivity || true
+            sleep 25
+            mkdir -p screenshots
+            adb exec-out screencap -p > screenshots/android-launch.png || true
+            sleep 10
+            adb exec-out screencap -p > screenshots/android-launch-2.png || true
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-launch-screenshots
+          path: screenshots/
+          if-no-files-found: warn

@@ -1,0 +1,66 @@
+diff --git a/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts b/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
+@@ -54,6 +54,11 @@
+ 
+ tasks.withType<KotlinCompile>().configureEach {
+   compilerOptions {
++    // Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin
++    // 2.4 stdlib whose metadata the template's Kotlin 2.2
++    // compiler rejects; settings-plugin sources are simple
++    // glue, safe to skip the metadata version check.
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
+     apiVersion.set(KotlinVersion.KOTLIN_2_0)
+     // See comment above on JDK 11 support
+     jvmTarget.set(JvmTarget.JVM_11)
+diff --git a/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts b/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
+@@ -50,3 +50,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}
+diff --git a/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts b/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
+@@ -44,3 +44,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}
+diff --git a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
+@@ -81,3 +81,13 @@
+     showStackTraces = true
+   }
+ }
++
++// Patched locally (see patches/): Gradle 9.9.4 embeds Kotlin 2.4
++// stdlib whose metadata the template's Kotlin 2.2 compiler
++// rejects; these included-build sources are simple glue, safe
++// to skip the metadata version check.
++tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
++  compilerOptions {
++    freeCompilerArgs.add("-Xskip-metadata-version-check")
++  }
++}

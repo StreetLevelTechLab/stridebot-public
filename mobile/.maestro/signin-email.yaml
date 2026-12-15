@@ -1,0 +1,24 @@
+# Maestro flow: fresh install lands on sign-in; entering an email
+# enables "Send sign-in code" and advances to the OTP step.
+#
+# Prerequisites: a preview/development build installed on the target
+# device/emulator (com.stridebot.app). No backend needed for the
+# first assertions; the final tap fires a real OTP request, so point
+# the build at a backend whose codes you can read (e.g. the local
+# smoke server) or accept the request failing after the assertion.
+#
+# Run: maestro test .maestro/signin-email.yaml
+appId: com.stridebot.app
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome to StrideBot"
+- tapOn:
+    id: "email-input"
+- inputText: "maestro@example.com"
+- hideKeyboard
+- assertVisible:
+    id: "send-code-button"
+- tapOn:
+    id: "send-code-button"
+- assertVisible: "Code sent to maestro@example.com"

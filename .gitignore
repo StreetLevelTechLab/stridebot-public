@@ -1,3 +1,17 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Mobile app (Expo, continuous native generation)
+node_modules/
+.env
+.env.*
+!.env.example
+.env.eas-simulator
+dist/
+.expo/
+mobile/ios/
+mobile/android/
+*.key
+*.p12
+*.mobileprovision

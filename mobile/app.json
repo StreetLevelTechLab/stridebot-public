@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "StrideBot",
+    "slug": "stridebot",
+    "owner": "chaporays-team",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "enabled": true,
+      "url": "https://u.expo.dev/b33cc085-0cba-47f4-8bf8-bedac2bd6e78",
+      "checkAutomatically": "ON_LOAD"
+    },
+    "icon": "./assets/icon.png",
+    "scheme": "stridebot",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stridebot.app"
+    },
+    "android": {
+      "package": "com.stridebot.app",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 5,
+      "allowBackup": false,
+      "permissions": ["REQUEST_INSTALL_PACKAGES", "android.permission.VIBRATE"],
+      "adaptiveIcon": {
+        "backgroundColor": "#051516",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "largeIcon": "./assets/stridebot-logo.png",
+          "color": "#00c9a7"
+        }
+      ],
+      "expo-apple-authentication",
+      "expo-iap",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0c1618"
+        }
+      ],
+      "expo-font",
+      "expo-local-authentication",
+      "expo-observe",
+      "expo-updates",
+      "expo-image",
+      "./plugins/withGradleWrapperVersion"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://stridebot-4n4j.onrender.com",
+      "eas": {
+        "projectId": "b33cc085-0cba-47f4-8bf8-bedac2bd6e78"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Maestro flow: typing "/" in the composer opens the command
+# palette with the catalog's commands.
+#
+# Prerequisites: a SIGNED-IN session already stored on the device
+# (grant persisted from a real sign-in). The splash intro plays on
+# cold start; Maestro's element waits absorb it.
+#
+# Run: maestro test .maestro/chat-palette.yaml
+appId: com.stridebot.app
+---
+- launchApp
+- tapOn:
+    id: "chat-composer"
+- inputText: "/"
+- assertVisible: "/crypto"

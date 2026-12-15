@@ -1,0 +1,35 @@
+# Maestro flow: full email OTP sign-in against a backend whose codes
+# the runner operator can read (local smoke server writes them to a
+# log file; production codes arrive by real email and are NOT usable
+# here — never commit a real code or inbox credential).
+#
+# Prerequisites:
+#   - preview/development build installed (com.stridebot.app)
+#   - backend reachable from the device/emulator
+#   - the 6-digit code for TEST_EMAIL known at run time
+#
+# Run: maestro test --env OTP=123456 .maestro/signin-otp.yaml
+# Override the mailbox with --env TEST_EMAIL=you@example.com
+appId: com.stridebot.app
+env:
+  TEST_EMAIL: "maestro@example.com"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome to StrideBot"
+- tapOn:
+    id: "email-input"
+- inputText: ${TEST_EMAIL}
+- hideKeyboard
+- tapOn:
+    id: "send-code-button"
+- assertVisible: "Code sent to"
+- tapOn:
+    id: "otp-input"
+- inputText: ${OTP}
+- hideKeyboard
+- tapOn:
+    id: "verify-button"
+# Signed-in shell opens on Chat; the composer is the proof of entry.
+- assertVisible:
+    id: "chat-composer"

@@ -1,0 +1,19 @@
+{
+  "name": "@stridebot/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared TypeScript contract for StrideBot surfaces: zod response schemas, API types, session + API client cores, chat wire types, theme tokens.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas": "./src/schemas.ts",
+    "./types": "./src/types.ts",
+    "./session": "./src/session.ts",
+    "./api": "./src/api.ts",
+    "./chat": "./src/chat.ts",
+    "./theme": "./src/theme.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
