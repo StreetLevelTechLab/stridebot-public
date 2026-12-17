@@ -190,6 +190,7 @@ StrideBot provides market data and analysis, not financial advice. Markets carry
 - **Support:** [@Chapo_Ray](https://t.me/Chapo_Ray)
 - **Website:** [stridebot.streetleveltechlab.com](https://stridebot.streetleveltechlab.com/)
 - **About us:** [StreetLevelTechLab](https://streetleveltechlab.com/)
+- **AI Lounge:** <a href="https://lounge.ai/@streetleveltechlab"><img src="https://lounge.ai/api/badge/streetleveltechlab" alt="Mayowa Adetona on AI Lounge" height="28"></a>
 
 ---
 
